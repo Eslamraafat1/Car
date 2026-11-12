@@ -16,6 +16,8 @@ A Next.js 16 company-profile and showroom website for a fictional premium car de
 [![Anime.js](https://img.shields.io/badge/Anime.js-4.5-FF4B4B)](https://animejs.com)
 [![Lenis](https://img.shields.io/badge/Lenis-1.3-111111)](https://lenis.darkroom.engineering)
 <br>
+[![CI](https://github.com/Eslamraafat1/Car/actions/workflows/ci.yml/badge.svg)](https://github.com/Eslamraafat1/Car/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://car-psi-inky.vercel.app)
 
 **[Live demo](https://car-psi-inky.vercel.app)** ·
