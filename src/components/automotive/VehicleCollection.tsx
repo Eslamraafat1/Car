@@ -378,7 +378,7 @@ export default function VehicleCollection({
                       className="absolute end-4 top-4 z-20 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white shadow-lg lg:backdrop-blur-md transition-[background-color,color,transform] duration-300 hover:scale-105 hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <Heart
-                        className={`size-[1.1rem] transition-colors ${favorites.has(vehicle.slug) ? "fill-rose-500 text-rose-500" : "text-white"}`}
+                        className={`size-[1.1rem] transition-colors ${favorites.has(vehicle.slug) ? "fill-ember text-ember" : "text-white"}`}
                         strokeWidth={1.8}
                       />
                     </button>

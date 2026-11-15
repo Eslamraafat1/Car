@@ -11,7 +11,7 @@ const W = 794;
 const H = 1123;
 const ACCENT = "#0b8a07";
 const INK = "#12171d";
-const MUTE = "#5a606b";
+const MUTE = "#55605a";
 
 const CARS = ["ferrari-f8-tributo", "porsche-911-turbo-s", "mercedes-amg-c63", "tesla-roadster", "lamborghini-huracan-evo", "bmw-i8"]
   .map((s) => getVehicle(s))

@@ -99,10 +99,10 @@ export default function DayStory({ vehicle }: { vehicle: Vehicle }) {
     <section ref={rootRef} className="relative h-[380svh] bg-[#070a08] text-white" aria-labelledby="day-title">
       <div className="ds-stage sticky top-0 h-svh overflow-hidden" style={{ ["--night" as string]: 0 }}>
         {/* four skies cross-fading */}
-        <div className="ds-sky absolute inset-0" style={{ background: "linear-gradient(180deg,#27355f 0%,#c8688a 55%,#ffc89a 100%)" }} />
-        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#2f7fe8 0%,#79b9ff 60%,#d7ecff 100%)" }} />
-        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#5a3a8a 0%,#e6743d 58%,#ffc15a 100%)" }} />
-        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#04060f 0%,#0b1536 60%,#16295a 100%)" }} />
+        <div className="ds-sky absolute inset-0" style={{ background: "linear-gradient(180deg,#0b2a0e 0%,#c2540a 55%,#ffd36a 100%)" }} />
+        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#0e9a09 0%,#2fd11f 60%,#d9ffd2 100%)" }} />
+        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#06240a 0%,#fb8401 58%,#ffed00 100%)" }} />
+        <div className="ds-sky absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg,#030805 0%,#06180a 60%,#0a2e10 100%)" }} />
 
         {/* stars */}
         <div className="ds-stars pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -126,10 +126,10 @@ export default function DayStory({ vehicle }: { vehicle: Vehicle }) {
           <div className="relative mx-auto my-auto w-full max-w-[56rem] py-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[26px] border border-white/20 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] sm:aspect-[16/9]">
               <Image src={vehicle.image} alt={t(vehicle.alt)} fill sizes="(min-width: 1024px) 896px, 92vw" quality={70} loading="lazy" className="ds-photo object-cover" />
-              <div className="ds-tint absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#ff9bb0,#ffd2a0)" }} />
-              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#bfe0ff,transparent)" }} />
+              <div className="ds-tint absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#fb8401,#ffed00)" }} />
+              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#c6f7bf,transparent)" }} />
               <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#fb8401,#ffb347)" }} />
-              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-multiply" style={{ background: "linear-gradient(180deg,#3a4f9a,#5a74c8)" }} />
+              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-multiply" style={{ background: "linear-gradient(180deg,#0a3a0c,#10a808)" }} />
               <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.35)]" />
             </div>
             <div className="ds-reflect pointer-events-none absolute inset-x-[8%] -bottom-1 h-6 rounded-[50%] bg-black/50 blur-xl" aria-hidden="true" />

@@ -41,7 +41,7 @@
   --c-on-volt: #ffffff;
   --c-ember: #c2540a;
   --c-sand: #9a6200;
-  --c-chrome: #4b5563;
+  --c-chrome: #4a5550;
 
   /* page / accent tokens (usable as `--page-accent` without a custom-property cycle) */
   --c-green: #0b8a07;
@@ -638,13 +638,13 @@ html.has-buybar .back-top { bottom: calc(5.4rem + env(safe-area-inset-bottom)); 
 
 /* ---------- car page: day story ---------- */
 .ds-sun { background: radial-gradient(circle, #fff7d6 0%, #ffd36a 45%, rgba(255, 190, 80, 0) 72%); box-shadow: 0 0 90px 30px rgba(255, 200, 100, 0.55); }
-.ds-moon { background: radial-gradient(circle at 35% 35%, #fff, #cfd8ee 60%, #9aa7c9); box-shadow: 0 0 60px 14px rgba(180, 200, 255, 0.45); }
+.ds-moon { background: radial-gradient(circle at 35% 35%, #fff, #fff7c2 60%, #e6d96a); box-shadow: 0 0 60px 14px rgba(255, 237, 0, 0.35); }
 .ds-stars {
   opacity: var(--night, 0);
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 42%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 46% 12%, #cfe0ff, transparent), radial-gradient(1px 1px at 63% 36%, #fff, transparent),
-    radial-gradient(2px 2px at 78% 16%, #fff, transparent), radial-gradient(1px 1px at 90% 44%, #cfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, #e6ffe0, transparent), radial-gradient(1px 1px at 63% 36%, #fff, transparent),
+    radial-gradient(2px 2px at 78% 16%, #fff, transparent), radial-gradient(1px 1px at 90% 44%, #e6ffe0, transparent),
     radial-gradient(1px 1px at 8% 56%, #fff, transparent), radial-gradient(1.5px 1.5px at 36% 62%, #fff, transparent),
     radial-gradient(1px 1px at 72% 58%, #fff, transparent), radial-gradient(1.5px 1.5px at 54% 28%, #fff, transparent);
 }
