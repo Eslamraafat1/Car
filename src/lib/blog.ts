@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "guides",
     date: "2026-09-18",
     readMinutes: 6,
-    accent: "#d7b078",
+    accent: "#ffe600",
     image: "/media/images/lab-tech.jpg",
     alt: { ar: "أجهزة فحص على طاولة عمل", en: "Inspection gear on a workshop bench" },
     title: {
@@ -96,7 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "electric",
     date: "2026-09-02",
     readMinutes: 5,
-    accent: "#75d6c3",
+    accent: "#2fd11f",
     image: "/media/images/car-modely-sunset.jpg",
     alt: { ar: "سيارة كهربائية عند الغروب", en: "An electric car at sunset" },
     title: {
@@ -145,7 +145,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "care",
     date: "2026-08-21",
     readMinutes: 4,
-    accent: "#b7a1ff",
+    accent: "#2fd11f",
     image: "/media/images/detail-interior.jpg",
     alt: { ar: "مقصورة سيارة بتفاصيل جلدية", en: "A car cabin with leather detailing" },
     title: {
@@ -199,7 +199,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "performance",
     date: "2026-08-05",
     readMinutes: 7,
-    accent: "#ff6a2b",
+    accent: "#fb8401",
     image: "/media/images/car-huracan-side.jpg",
     alt: { ar: "سيارة رياضية برتقالية من الجانب", en: "Orange sports car in profile" },
     title: {
@@ -248,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "guides",
     date: "2026-07-14",
     readMinutes: 5,
-    accent: "#d7b078",
+    accent: "#ffe600",
     image: "/media/images/detail-texture.jpg",
     alt: { ar: "نسيج جلدي داكن عن قرب", en: "Dark leather texture up close" },
     title: {
@@ -293,7 +293,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "care",
     date: "2026-06-30",
     readMinutes: 4,
-    accent: "#75d6c3",
+    accent: "#2fd11f",
     image: "/media/images/night-city.jpg",
     alt: { ar: "شارع مدينة ليلًا", en: "A city street at night" },
     title: {

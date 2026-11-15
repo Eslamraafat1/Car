@@ -37,7 +37,7 @@ export default function FaqSection() {
                     <span className={`font-display text-[1.05rem] font-semibold transition-colors duration-300 sm:text-xl ${isOpen ? "text-volt" : "text-fog group-hover:text-volt"}`}>
                       {t(item.q)}
                     </span>
-                    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line transition-all duration-500 ${isOpen ? "rotate-45 border-volt bg-volt text-white" : "text-fog group-hover:border-volt"}`}>
+                    <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line transition-all duration-500 ${isOpen ? "rotate-45 border-volt bg-volt text-on-volt" : "text-fog group-hover:border-volt"}`}>
                       <Plus className="size-4" />
                     </span>
                   </button>

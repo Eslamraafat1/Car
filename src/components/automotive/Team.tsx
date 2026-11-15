@@ -5,7 +5,7 @@ import { useLang } from "@/lib/i18n";
 import KineticHeading from "@/components/ui/KineticHeading";
 import Reveal from "@/components/ui/Reveal";
 
-const TONES = ["from-[#1f7bff] to-[#7a5cff]", "from-[#ff6a2b] to-[#ff3d81]", "from-[#17b3a6] to-[#1f7bff]", "from-[#d7b078] to-[#ff6a2b]"];
+const TONES = ["from-[#10a808] to-[#ffe600]", "from-[#fb8401] to-[#ffe600]", "from-[#27c91a] to-[#10a808]", "from-[#ffe600] to-[#fb8401]"];
 
 /** About — team cards with generated avatars (placeholders until real portraits arrive). */
 export default function Team() {

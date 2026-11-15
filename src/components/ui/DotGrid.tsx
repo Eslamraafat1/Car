@@ -74,7 +74,7 @@ export default function DotGrid({ className = "" }: { className?: string }) {
       style={{ gridTemplateColumns: `repeat(${grid.cols || 1}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${grid.rows || 1}, minmax(0, 1fr))` }}
     >
       {Array.from({ length: grid.cols * grid.rows }, (_, i) => (
-        <span key={i} data-dot className="size-1 rounded-full bg-[#4da3ff] opacity-35" />
+        <span key={i} data-dot className="size-1 rounded-full bg-[#2fd11f] opacity-35" />
       ))}
     </div>
   );

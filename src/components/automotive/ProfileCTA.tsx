@@ -9,6 +9,7 @@ import { useLang } from "@/lib/i18n";
 import KineticHeading from "@/components/ui/KineticHeading";
 import Reveal from "@/components/ui/Reveal";
 import MagneticButton from "@/components/ui/MagneticButton";
+import EvayLogo from "@/components/ui/EvayLogo";
 
 /** A tilting brochure mock-up that follows the pointer, beside the download call-to-action. */
 export default function ProfileCTA() {
@@ -40,7 +41,7 @@ export default function ProfileCTA() {
                 <a
                   href={`/evay-company-profile-${lang}.pdf`}
                   download
-                  className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-volt px-7 text-[0.9rem] font-semibold text-white transition-transform duration-300 hover:scale-[1.03]"
+                  className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-volt px-7 text-[0.9rem] font-semibold text-on-volt transition-transform duration-300 hover:scale-[1.03]"
                 >
                   <Download className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" strokeWidth={2.2} />
                   {t(C.profileCta.download)}
@@ -61,18 +62,17 @@ export default function ProfileCTA() {
               <div className="absolute inset-0 translate-x-3 translate-y-2 rounded-[10px] bg-fog/10 [transform:translateZ(-30px)]" />
               <div className="absolute inset-0 translate-x-1.5 translate-y-1 rounded-[10px] bg-fog/15 [transform:translateZ(-15px)]" />
               {/* cover */}
-              <div className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#0b0d12] p-6 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)]">
+              <div className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#070a08] p-6 text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)]">
                 <Image src="/media/images/car-f8-red.jpg" alt="" fill sizes="22rem" quality={60} loading="lazy" className="object-cover opacity-55" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-[#0b0d12]/40 to-[#0b0d12]/70" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070a08] via-[#070a08]/40 to-[#070a08]/70" />
                 <div className="relative flex h-full flex-col justify-between">
                   <div className="flex items-center gap-2">
-                    <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f7bff" /><path d="M9 10h14M9 16h10M9 22h14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg>
-                    <span className="keep-tracking font-display text-lg font-bold tracking-[0.22em]">EVAY</span>
+                    <EvayLogo tone="dark" alt="EVAY" className="h-12" />
                   </div>
                   <div>
-                    <p className="eyebrow text-[#7db4ff]">2026</p>
+                    <p className="eyebrow text-[#7ff070]">2026</p>
                     <p className="display mt-2 text-3xl leading-tight">{t(C.profileCta.cover)}</p>
-                    <span className="mt-4 block h-px w-14 bg-[#4da3ff]" />
+                    <span className="mt-4 block h-px w-14 bg-[#2fd11f]" />
                   </div>
                 </div>
               </div>

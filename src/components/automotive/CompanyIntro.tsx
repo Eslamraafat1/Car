@@ -72,7 +72,7 @@ export default function CompanyIntro() {
         <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-4 sm:gap-8 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span className="size-2 rotate-45 bg-volt shadow-[0_0_18px_rgba(77,163,255,.8)]" />
+              <span className="size-2 rotate-45 bg-volt shadow-[0_0_18px_rgba(47,209,31,.8)]" />
               <p className="eyebrow text-volt">{t(C.intro.eyebrow)}</p>
             </div>
             <h2 id="intro-title" className="sr-only">{t(C.intro.title)}</h2>
@@ -85,7 +85,7 @@ export default function CompanyIntro() {
             </p>
             <p className="sr-only">{t(C.intro.big)}</p>
             <div className="intro-cta mt-6 hidden sm:mt-8 sm:block">
-              <Link href="/about" className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-fog px-7 text-[0.88rem] font-semibold text-ink transition-colors duration-300 hover:bg-volt hover:text-white">
+              <Link href="/about" className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-fog px-7 text-[0.88rem] font-semibold text-ink transition-colors duration-300 hover:bg-volt hover:text-on-volt">
                 {t(C.intro.cta)}
                 <Arrow className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" strokeWidth={2.2} />
               </Link>

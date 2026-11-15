@@ -120,6 +120,19 @@ I built it to push motion and WebGL work in a modern Next.js stack:
 | Fonts | `next/font/google`: Inter, Space Grotesk, IBM Plex Sans Arabic, Readex Pro |
 | Hosting | Vercel |
 
+## Brand
+
+The site follows the EVAY logo (`public/brand/`, rendered by `src/components/ui/EvayLogo.tsx`). Colours are defined once in `src/app/globals.css` and sampled from the logo:
+
+| Role | Logo colour | Light theme | Dark theme |
+| --- | --- | --- | --- |
+| Primary (`volt`) | green `#10a808` / `#27c91a` | `#0b8a07` | `#2fd11f` |
+| Accent (`ember`) | bolt orange `#fb8401` | `#c2540a` | `#fb8401` |
+| Highlight (`sand`) | bolt yellow `#ffed00` | `#9a6200` | `#ffe600` |
+| Ink (`fog`) | tagline navy `#181e25` | `#12171d` | `#f4f8f4` |
+
+Light-theme tones are darkened so text and buttons stay AA-readable on white. The favicon, Apple icon and company-profile PDFs use the same logo.
+
 ## Pages
 
 | Route | Page |

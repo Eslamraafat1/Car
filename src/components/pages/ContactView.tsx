@@ -82,7 +82,7 @@ export default function ContactView() {
           ].map(({ Icon, label, value, href, ltr }, i) => {
             const body = (
               <>
-                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-volt/12 text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-volt group-hover:text-white"><Icon className="size-5" strokeWidth={1.8} /></span>
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-volt/12 text-volt transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-volt group-hover:text-on-volt"><Icon className="size-5" strokeWidth={1.8} /></span>
                 <span className="mt-4 block text-[0.74rem] text-dim">{t(label)}</span>
                 <span className="mt-1 block break-words font-display text-[0.98rem] font-semibold text-fog" dir={ltr ? "ltr" : undefined}>{value}</span>
               </>
@@ -100,13 +100,13 @@ export default function ContactView() {
       </section>
 
       <section className="contact-studio relative isolate overflow-hidden bg-ink py-16 lg:py-24" aria-label={t(C.pages.contact.eyebrow)}>
-        <div className="pointer-events-none absolute -end-32 top-20 size-[32rem] rounded-full border border-[#75d6c3]/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -end-32 top-20 size-[32rem] rounded-full border border-[#2fd11f]/10" aria-hidden="true" />
         <div className="mx-auto grid w-full max-w-[1400px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-7">
             <form onSubmit={onSubmit} noValidate className="rounded-[24px] hairline bg-ink-2 p-6 lg:p-8">
               <div className="mb-7 flex items-center justify-between gap-4 border-b border-line pb-5">
-                <div><p className="eyebrow text-[#75d6c3]">EVAY / INBOX</p><p className="mt-2 text-sm text-mist">{t({ ar: "رسالة واحدة تكفي لنبدأ.", en: "One note is all it takes to get started." })}</p></div>
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#75d6c3]/35 text-[#75d6c3]"><Mail className="size-4" aria-hidden="true" /></span>
+                <div><p className="eyebrow text-[#2fd11f]">EVAY / INBOX</p><p className="mt-2 text-sm text-mist">{t({ ar: "رسالة واحدة تكفي لنبدأ.", en: "One note is all it takes to get started." })}</p></div>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#2fd11f]/35 text-[#2fd11f]"><Mail className="size-4" aria-hidden="true" /></span>
               </div>
               <p className="text-[0.78rem] text-dim">{t({ ar: "أنا مهتم بـ", en: "I'm interested in" })}</p>
               <div className="mb-6 mt-3 flex flex-wrap gap-2" role="group" aria-label={t({ ar: "نوع الطلب", en: "Request type" })}>
@@ -121,7 +121,7 @@ export default function ContactView() {
                         setForm((prev) => ({ ...prev, subject: t(topic) }));
                         if (status !== "idle") setStatus("idle");
                       }}
-                      className={`h-10 rounded-full border px-4 text-[0.82rem] font-medium transition-all duration-300 ${selected ? "border-transparent bg-volt text-white" : "border-line text-mist hover:border-volt hover:text-fog"}`}
+                      className={`h-10 rounded-full border px-4 text-[0.82rem] font-medium transition-all duration-300 ${selected ? "border-transparent bg-volt text-on-volt" : "border-line text-mist hover:border-volt hover:text-fog"}`}
                     >
                       {t(topic)}
                     </button>
@@ -223,7 +223,7 @@ export default function ContactView() {
               </div>
             </div>
 
-            <dl className="relative rounded-[24px] border border-[#75d6c3]/15 bg-ink-2 p-6">
+            <dl className="relative rounded-[24px] border border-[#2fd11f]/15 bg-ink-2 p-6">
               <div className="border-b border-line pb-4">
                 <dt className="text-[0.72rem] tracking-wider text-dim">
                   {t(C.pages.contact.studio)}

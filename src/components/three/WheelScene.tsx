@@ -40,9 +40,9 @@ export default function WheelScene({ progress }: { progress: MutableRefObject<Wh
 
         const key = new THREE.DirectionalLight(0xffffff, 2.2);
         key.position.set(3, 4, 5);
-        const rim = new THREE.PointLight(0x4da3ff, 60, 14);
+        const rim = new THREE.PointLight(0x2fd11f, 60, 14);
         rim.position.set(-3.2, 1.4, -1.2);
-        const warm = new THREE.PointLight(0xff8a4d, 28, 12);
+        const warm = new THREE.PointLight(0xfb8401, 28, 12);
         warm.position.set(3, -1.6, 2);
         scene.add(key, rim, warm);
 
@@ -52,7 +52,7 @@ export default function WheelScene({ progress }: { progress: MutableRefObject<Wh
         const dark = metal(0x1b1d22, 0.38);
         const steel = metal(0x8d939c, 0.34);
         const rubber = new THREE.MeshStandardMaterial({ color: 0x0c0c0e, metalness: 0, roughness: 0.92 });
-        const accent = new THREE.MeshStandardMaterial({ color: 0x1f7bff, metalness: 0.55, roughness: 0.28 });
+        const accent = new THREE.MeshStandardMaterial({ color: 0x10a808, metalness: 0.55, roughness: 0.28 });
         const disposables: { dispose: () => void }[] = [alloy, dark, steel, rubber, accent, envRT, pmrem];
 
         const wheel = new THREE.Group();

@@ -43,7 +43,7 @@ export default function NotFound() {
   return (
     <section className="cinema relative isolate flex min-h-[92svh] items-center overflow-hidden bg-ink px-4 pb-24 pt-32 sm:px-6 lg:px-10">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(85%_65%_at_50%_78%,rgba(22,32,50,0.95),rgba(7,8,9,1)_72%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(85%_65%_at_50%_78%,rgba(12,30,16,0.95),rgba(7,10,8,1)_72%)]" />
         {!reduced && (
           <>
             <span className="beam beam--a" />

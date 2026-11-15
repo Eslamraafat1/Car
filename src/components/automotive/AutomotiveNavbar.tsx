@@ -9,6 +9,7 @@ import { useLang } from "@/lib/i18n";
 import { getLenis } from "@/lib/smooth-scroll";
 import { openSearch } from "@/lib/search";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import EvayLogo from "@/components/ui/EvayLogo";
 
 type NavItem = { label: BiStr; href: string };
 
@@ -32,16 +33,6 @@ function getNavCta(pathname: string): { label: BiStr; href: string } {
     return { label: C.nav.ctaBrowse, href: "/explore" };
   }
   return { label: C.nav.cta, href: "/contact" };
-}
-
-/** The Evay mark: a rounded tile with three speed bars forming an "E". */
-export function EvayMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="9" fill="var(--c-volt)" />
-      <path d="M9 10h14M9 16h10M9 22h14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 export default function AutomotiveNavbar() {
@@ -165,8 +156,12 @@ export default function AutomotiveNavbar() {
             }`}
             aria-label={`${C.brand.name} — ${t(C.nav.home)}`}
           >
-            <EvayMark className="size-8 shrink-0 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110" />
-            <span className="keep-tracking font-display text-[1.05rem] font-bold tracking-[0.22em]">{C.brand.name}</span>
+            <EvayLogo
+              tone={overHero ? "dark" : "auto"}
+              priority
+              alt=""
+              className="h-10 shrink-0 transition-transform duration-500 group-hover:scale-105 lg:h-11"
+            />
           </Link>
 
           <nav
@@ -233,7 +228,7 @@ export default function AutomotiveNavbar() {
 
             <Link
               href={navCta.href}
-              className="shine group relative ms-1 hidden h-10 items-center gap-1.5 overflow-hidden rounded-full bg-volt px-5 text-[0.84rem] font-semibold text-white transition-transform duration-300 hover:scale-[1.04] md:inline-flex"
+              className="shine group relative ms-1 hidden h-10 items-center gap-1.5 overflow-hidden rounded-full bg-volt px-5 text-[0.84rem] font-semibold text-on-volt transition-transform duration-300 hover:scale-[1.04] md:inline-flex"
             >
               {t(navCta.label)}
               <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" strokeWidth={2.4} />
@@ -266,8 +261,7 @@ export default function AutomotiveNavbar() {
           >
             <div className="flex h-16 items-center px-4 sm:px-6">
               <span className="flex items-center gap-2.5 text-fog">
-                <EvayMark className="size-8" />
-                <span className="keep-tracking font-display text-[1.05rem] font-bold tracking-[0.22em]">{C.brand.name}</span>
+                <EvayLogo alt="" className="h-10" />
               </span>
               <button
                 ref={closeButtonRef}
@@ -329,7 +323,7 @@ export default function AutomotiveNavbar() {
                 <Link
                   href={navCta.href}
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-volt text-sm font-semibold text-white"
+                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-volt text-sm font-semibold text-on-volt"
                 >
                   {t(navCta.label)}
                 </Link>

@@ -171,7 +171,7 @@ export default function HeroCarousel() {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onKeyDown={onKeyDown}
-      className="relative isolate flex h-[100svh] min-h-[600px] touch-pan-y flex-col overflow-hidden bg-[#070809] text-white"
+      className="relative isolate flex h-[100svh] min-h-[600px] touch-pan-y flex-col overflow-hidden bg-[#070a08] text-white"
       aria-roledescription="carousel"
       aria-label={t(C.hero.eyebrow)}
     >
@@ -219,8 +219,8 @@ export default function HeroCarousel() {
       <div className="hc-content relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between px-4 pb-6 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pb-9">
         <div className="hc-intro flex items-start justify-between gap-4">
           <div className="max-w-xl">
-            <p className="eyebrow inline-flex items-center gap-2 text-[#7db4ff]">
-              <span className="size-1.5 rounded-full bg-[#4da3ff]" />
+            <p className="eyebrow inline-flex items-center gap-2 text-[#7ff070]">
+              <span className="size-1.5 rounded-full bg-[#2fd11f]" />
               {t(C.hero.eyebrow)}
             </p>
             <p className="hide-short mt-3 max-w-md text-[0.92rem] leading-relaxed text-white/75 sm:text-[1rem]">{t(C.hero.sub)}</p>
@@ -291,7 +291,7 @@ export default function HeroCarousel() {
           <div className="hc-intro mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
             <Link
               href={`/cars/${cars[index].slug}`}
-              className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[0.88rem] font-semibold text-[#070809] transition-transform duration-300 hover:scale-[1.03] sm:px-7"
+              className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[0.88rem] font-semibold text-[#070a08] transition-transform duration-300 hover:scale-[1.03] sm:px-7"
             >
               {t(C.showcase.view)}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" strokeWidth={2.2} />

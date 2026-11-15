@@ -57,13 +57,13 @@ export default function CarHero({ vehicle }: { vehicle: Vehicle }) {
   );
 
   return (
-    <section ref={rootRef} className="relative isolate overflow-hidden bg-[#070809] text-white" aria-label={`${vehicle.brand} ${vehicle.model}`}>
+    <section ref={rootRef} className="relative isolate overflow-hidden bg-[#070a08] text-white" aria-label={`${vehicle.brand} ${vehicle.model}`}>
       <div className="ch-bg absolute inset-0 will-change-transform">
         <Image src={vehicle.image} alt={t(vehicle.alt)} fill priority sizes="100vw" className="object-cover" />
         <ShaderImage src={vehicle.image} />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070809] via-[#070809]/30 to-[#070809]/70" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070809]/60 via-transparent to-transparent rtl:bg-gradient-to-l" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a08] via-[#070a08]/30 to-[#070a08]/70" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070a08]/60 via-transparent to-transparent rtl:bg-gradient-to-l" />
       <div className="pointer-events-none absolute inset-0 opacity-80" style={{ background: `radial-gradient(60% 55% at 78% 18%, ${vehicle.accent}30, transparent 70%)` }} />
 
       {/* ghost brand */}
@@ -99,7 +99,7 @@ export default function CarHero({ vehicle }: { vehicle: Vehicle }) {
             <div className="ch-in flex flex-wrap items-center gap-3 lg:col-span-5">
               <a
                 href={`mailto:${C.contactInfo.email}?subject=${subject}`}
-                className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[0.88rem] font-semibold text-[#070809] transition-transform duration-300 hover:scale-[1.03] sm:px-7"
+                className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[0.88rem] font-semibold text-[#070a08] transition-transform duration-300 hover:scale-[1.03] sm:px-7"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 {t(C.carPage.enquire)}

@@ -71,10 +71,10 @@ export default function CarOfTheDay() {
   function card(v: (typeof VEHICLES)[number]) {
     const perf = perfOf(v);
     return (
-            <div ref={tiltRef} className="relative grid overflow-hidden rounded-[32px] bg-[#070809] text-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out lg:grid-cols-12" style={{ transformStyle: "preserve-3d" }}>
+            <div ref={tiltRef} className="relative grid overflow-hidden rounded-[32px] bg-[#070a08] text-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out lg:grid-cols-12" style={{ transformStyle: "preserve-3d" }}>
               <div className="relative aspect-[4/3] overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[28rem]">
                 <Image src={v.image} alt={t(v.alt)} fill sizes="(min-width: 1024px) 58vw, 100vw" quality={70} className="object-cover transition-transform duration-[1600ms] ease-out hover:scale-105" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070809] via-transparent to-transparent lg:bg-gradient-to-r lg:rtl:bg-gradient-to-l" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a08] via-transparent to-transparent lg:bg-gradient-to-r lg:rtl:bg-gradient-to-l" />
                 <span className="absolute start-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/50 px-3.5 py-1.5 text-[0.72rem] text-white lg:backdrop-blur-md">
                   <span className="size-1.5 rounded-full" style={{ background: v.accent }} />
                   {t(LABEL)} · {t(NOTE)}
@@ -94,7 +94,7 @@ export default function CarOfTheDay() {
                 </div>
                 <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-5">
                   <p className="numeral font-display text-2xl font-semibold" dir="ltr">{v.price}</p>
-                  <Link href={`/cars/${v.slug}`} className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-[0.88rem] font-semibold text-[#070809] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "#fff" }}>
+                  <Link href={`/cars/${v.slug}`} className="shine group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-[0.88rem] font-semibold text-[#070a08] transition-transform duration-300 hover:scale-[1.04]" style={{ background: "#fff" }}>
                     {t(C.showcase.view)}
                     <Arrow className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" strokeWidth={2.2} />
                   </Link>

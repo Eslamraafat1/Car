@@ -61,8 +61,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#070809" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#070a08" },
   ],
 };
 
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <ScrollProgress />
               <a
                 href="#main-content"
-                className="sr-only z-[100] rounded-full bg-volt px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+                className="sr-only z-[100] rounded-full bg-volt px-4 py-2 text-sm font-semibold text-on-volt focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
               >
                 تخطَّ إلى المحتوى · Skip to content
               </a>

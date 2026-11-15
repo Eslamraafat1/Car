@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { C } from "@/lib/content";
+import EvayLogo from "@/components/ui/EvayLogo";
 
 const BODY =
   "M30 98 L28 84 C28 77 35 73 46 71 L100 65 C128 56 158 47 188 43 C214 40 244 41 268 49 L304 66 L366 74 C386 77 402 82 406 91 L406 98 L343 98 A27 27 0 0 0 289 98 L137 98 A27 27 0 0 0 83 98 Z";
@@ -100,11 +101,9 @@ export default function Loader() {
         </svg>
 
         <div className="mt-8 flex items-center justify-between">
-          <p className="keep-tracking flex font-display text-[0.8rem] font-semibold tracking-[0.42em]">
-            {C.brand.name.split("").map((l, i) => (
-              <span key={i} data-letter className="inline-block opacity-0">{l}</span>
-            ))}
-          </p>
+          <span data-letter className="inline-block opacity-0">
+            <EvayLogo alt={C.brand.name} className="h-16" />
+          </span>
           <p className="numeral font-display text-[0.8rem] tabular-nums text-mist">
             <span data-count>0</span>
             <span className="text-volt">%</span>

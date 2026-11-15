@@ -209,7 +209,7 @@ export default function BlogView() {
           </div>
           <Link
             href="/contact"
-            className="shine group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-volt px-7 text-[0.9rem] font-semibold text-white transition-transform duration-300 hover:scale-[1.04]"
+            className="shine group relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-volt px-7 text-[0.9rem] font-semibold text-on-volt transition-transform duration-300 hover:scale-[1.04]"
           >
             {t(C.pages.blog.ctaButton)}
             <ArrowRight className="size-4 rtl:rotate-180" strokeWidth={2.4} />

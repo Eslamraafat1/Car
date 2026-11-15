@@ -67,13 +67,13 @@ export default function LaunchSequence({ vehicle }: { vehicle: Vehicle }) {
   );
 
   return (
-    <section ref={rootRef} className="relative h-[300svh] bg-[#070809] text-white sm:h-[340svh]" aria-labelledby="launch-title">
+    <section ref={rootRef} className="relative h-[300svh] bg-[#070a08] text-white sm:h-[340svh]" aria-labelledby="launch-title">
       <div className="ls-stage sticky top-0 h-svh overflow-hidden" style={{ ["--p" as string]: 0 }}>
         {/* photograph: pans and pushes in as speed builds */}
         <div className="ls-img absolute inset-0 will-change-transform">
           <Image src={vehicle.image} alt={t(vehicle.alt)} fill sizes="100vw" quality={70} loading="lazy" className="object-cover" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070809] via-[#070809]/25 to-[#070809]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070a08] via-[#070a08]/25 to-[#070a08]/60" />
         <div className="ls-vignette pointer-events-none absolute inset-0" />
         <div className="ls-tint pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 60% at 50% 55%, ${vehicle.accent}33, transparent 70%)` }} />
 

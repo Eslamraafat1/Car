@@ -38,7 +38,7 @@ export default function Globe() {
         fit(width, height);
 
         const readAccent = () => {
-          const v = getComputedStyle(document.documentElement).getPropertyValue("--c-volt").trim() || "#0b63d6";
+          const v = getComputedStyle(document.documentElement).getPropertyValue("--c-volt").trim() || "#0b8a07";
           return new THREE.Color(v);
         };
         const accent = readAccent();
@@ -79,7 +79,7 @@ export default function Globe() {
         });
 
         /* faint core so the back dots dim */
-        const core = new THREE.Mesh(new THREE.SphereGeometry(1.97, 48, 48), new THREE.MeshBasicMaterial({ color: dark() ? 0x070809 : 0xf4f4f6, transparent: true, opacity: 0.9 }));
+        const core = new THREE.Mesh(new THREE.SphereGeometry(1.97, 48, 48), new THREE.MeshBasicMaterial({ color: dark() ? 0x070a08 : 0xf5f8f5, transparent: true, opacity: 0.9 }));
         globe.add(core);
 
         /* markers + arcs */
@@ -141,7 +141,7 @@ export default function Globe() {
           markerMat.color.copy(c);
           arcMat.color.copy(c);
           markers.forEach((m) => (m.ring.material as import("three").MeshBasicMaterial).color.copy(c));
-          (core.material as import("three").MeshBasicMaterial).color.set(dark() ? 0x070809 : 0xf4f4f6);
+          (core.material as import("three").MeshBasicMaterial).color.set(dark() ? 0x070a08 : 0xf5f8f5);
         };
         const mo = new MutationObserver(sync);
         mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });

@@ -42,7 +42,7 @@ export default function VisionMission() {
         <div className="vm-grid mt-10 grid gap-4 lg:grid-cols-2 lg:gap-6">
           {[
             { k: "vision", Icon: Eye, cls: "vm-a", data: v.vision, tone: "from-volt/15" },
-            { k: "mission", Icon: Rocket, cls: "vm-b", data: v.mission, tone: "from-[#ff6a2b]/15" },
+            { k: "mission", Icon: Rocket, cls: "vm-b", data: v.mission, tone: "from-[#fb8401]/15" },
           ].map(({ k, Icon, cls, data, tone }) => (
             <article key={k} className={`${cls} group relative overflow-hidden rounded-[28px] hairline bg-ink p-7 sm:p-10`}>
               <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tone} to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100`} aria-hidden="true" />

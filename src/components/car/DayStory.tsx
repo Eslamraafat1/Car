@@ -96,7 +96,7 @@ export default function DayStory({ vehicle }: { vehicle: Vehicle }) {
   const sc = SCENES[scene];
 
   return (
-    <section ref={rootRef} className="relative h-[380svh] bg-[#070809] text-white" aria-labelledby="day-title">
+    <section ref={rootRef} className="relative h-[380svh] bg-[#070a08] text-white" aria-labelledby="day-title">
       <div className="ds-stage sticky top-0 h-svh overflow-hidden" style={{ ["--night" as string]: 0 }}>
         {/* four skies cross-fading */}
         <div className="ds-sky absolute inset-0" style={{ background: "linear-gradient(180deg,#27355f 0%,#c8688a 55%,#ffc89a 100%)" }} />
@@ -128,7 +128,7 @@ export default function DayStory({ vehicle }: { vehicle: Vehicle }) {
               <Image src={vehicle.image} alt={t(vehicle.alt)} fill sizes="(min-width: 1024px) 896px, 92vw" quality={70} loading="lazy" className="ds-photo object-cover" />
               <div className="ds-tint absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#ff9bb0,#ffd2a0)" }} />
               <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#bfe0ff,transparent)" }} />
-              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#ff7a2e,#ffb347)" }} />
+              <div className="ds-tint absolute inset-0 opacity-0 mix-blend-soft-light" style={{ background: "linear-gradient(180deg,#fb8401,#ffb347)" }} />
               <div className="ds-tint absolute inset-0 opacity-0 mix-blend-multiply" style={{ background: "linear-gradient(180deg,#3a4f9a,#5a74c8)" }} />
               <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.35)]" />
             </div>

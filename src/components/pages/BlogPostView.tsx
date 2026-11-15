@@ -106,7 +106,7 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
             <p className="mt-3 text-[0.95rem] leading-relaxed text-mist">{t(C.pages.blog.ctaBody)}</p>
             <Link
               href="/contact"
-              className="shine group relative mt-6 inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full bg-volt px-6 text-[0.88rem] font-semibold text-white transition-transform duration-300 hover:scale-[1.04]"
+              className="shine group relative mt-6 inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full bg-volt px-6 text-[0.88rem] font-semibold text-on-volt transition-transform duration-300 hover:scale-[1.04]"
             >
               {t(C.pages.blog.ctaButton)}
               <ArrowRight className="size-4 rtl:rotate-180" strokeWidth={2.4} />

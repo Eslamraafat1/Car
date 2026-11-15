@@ -12,6 +12,7 @@
   --color-line: var(--c-line);
   --color-volt: var(--c-volt);
   --color-volt-deep: var(--c-volt-deep);
+  --color-on-volt: var(--c-on-volt);
   --color-ember: var(--c-ember);
   --color-sand: var(--c-sand);
   --color-chrome: var(--c-chrome);
@@ -25,41 +26,55 @@
   --nav-h: 4.5rem;
   --scene-shift: 0;
 
-  --c-ink: #f4f4f6;
+  /* EVAY brand palette — sampled from the logo:
+     green #10a808 / #27c91a (car + letters), yellow #ffed00 + orange #fb8401 (bolt),
+     navy ink #181e25 (tagline). Light-theme tones are darkened for AA contrast. */
+  --c-ink: #f5f8f5;
   --c-ink-2: #ffffff;
-  --c-ink-3: #ebebee;
-  --c-fog: #0a0b0d;
-  --c-mist: #565b64;
-  --c-dim: #868c96;
-  --c-line: rgba(10, 11, 13, 0.12);
-  --c-volt: #0b63d6;
-  --c-volt-deep: #0848a0;
-  --c-ember: #d9480f;
-  --c-sand: #b45309;
+  --c-ink-3: #eaf0ea;
+  --c-fog: #12171d;
+  --c-mist: #55605a;
+  --c-dim: #848e88;
+  --c-line: rgba(18, 23, 29, 0.12);
+  --c-volt: #0b8a07;
+  --c-volt-deep: #086a05;
+  --c-on-volt: #ffffff;
+  --c-ember: #c2540a;
+  --c-sand: #9a6200;
   --c-chrome: #4b5563;
 
-  --c-grad: linear-gradient(100deg, #15181d 0%, #343b46 48%, #5d6572 100%);
-  --c-grad-rtl: linear-gradient(260deg, #15181d 0%, #343b46 48%, #5d6572 100%);
+  /* page / accent tokens (usable as `--page-accent` without a custom-property cycle) */
+  --c-green: #0b8a07;
+  --c-orange: #c2540a;
+  --c-yellow: #9a6200;
+
+  --c-grad: linear-gradient(100deg, #12171d 0%, #0b8a07 58%, #c2540a 100%);
+  --c-grad-rtl: linear-gradient(260deg, #12171d 0%, #0b8a07 58%, #c2540a 100%);
 
   color-scheme: light;
 }
 
 .dark {
-  --c-ink: #070809;
-  --c-ink-2: #101216;
-  --c-ink-3: #171a1f;
-  --c-fog: #f5f5f7;
-  --c-mist: #a1a5ad;
-  --c-dim: rgba(245, 245, 247, 0.45);
+  --c-ink: #070a08;
+  --c-ink-2: #0e1310;
+  --c-ink-3: #151b17;
+  --c-fog: #f4f8f4;
+  --c-mist: #a3ada6;
+  --c-dim: rgba(244, 248, 244, 0.45);
   --c-line: rgba(255, 255, 255, 0.12);
-  --c-volt: #4da3ff;
-  --c-volt-deep: #1f6fd0;
-  --c-ember: #ff6a2b;
-  --c-sand: #e1a33f;
-  --c-chrome: #c9ceda;
+  --c-volt: #2fd11f;
+  --c-volt-deep: #0e9a09;
+  --c-on-volt: #04140a;
+  --c-ember: #fb8401;
+  --c-sand: #ffe600;
+  --c-chrome: #c9d3cc;
 
-  --c-grad: linear-gradient(100deg, #ffffff 0%, #cfd6e2 45%, #7f8794 100%);
-  --c-grad-rtl: linear-gradient(260deg, #ffffff 0%, #cfd6e2 45%, #7f8794 100%);
+  --c-green: #2fd11f;
+  --c-orange: #fb8401;
+  --c-yellow: #ffe600;
+
+  --c-grad: linear-gradient(100deg, #ffffff 0%, #c6f7bf 40%, #2fd11f 78%, #ffe600 100%);
+  --c-grad-rtl: linear-gradient(260deg, #ffffff 0%, #c6f7bf 40%, #2fd11f 78%, #ffe600 100%);
 
   color-scheme: dark;
 }
@@ -218,17 +233,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .scrim-b {
   background: linear-gradient(
     to top,
-    rgba(7, 8, 9, 0.96) 0%,
-    rgba(7, 8, 9, 0.75) 32%,
-    rgba(7, 8, 9, 0.25) 62%,
-    rgba(7, 8, 9, 0) 100%
+    rgba(7, 10, 8, 0.96) 0%,
+    rgba(7, 10, 8, 0.75) 32%,
+    rgba(7, 10, 8, 0.25) 62%,
+    rgba(7, 10, 8, 0) 100%
   );
 }
 
 .scrim-edges {
   background:
-    radial-gradient(120% 90% at 50% 50%, rgba(7, 8, 9, 0) 35%, rgba(7, 8, 9, 0.85) 100%),
-    linear-gradient(to top, rgba(7, 8, 9, 0.92), rgba(7, 8, 9, 0) 55%);
+    radial-gradient(120% 90% at 50% 50%, rgba(7, 10, 8, 0) 35%, rgba(7, 10, 8, 0.85) 100%),
+    linear-gradient(to top, rgba(7, 10, 8, 0.92), rgba(7, 10, 8, 0) 55%);
 }
 
 /* ---------- effects ---------- */
@@ -237,21 +252,26 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    the site-wide theme — they are dark immersive set-pieces (car photography,
    night scenes) and must not flip to light. */
 .cinema {
-  --c-ink: #070809;
-  --c-ink-2: #101216;
-  --c-ink-3: #171a1f;
-  --c-fog: #f5f5f7;
-  --c-mist: #a1a5ad;
-  --c-dim: rgba(245, 245, 247, 0.45);
+  --c-ink: #070a08;
+  --c-ink-2: #0e1310;
+  --c-ink-3: #151b17;
+  --c-fog: #f4f8f4;
+  --c-mist: #a3ada6;
+  --c-dim: rgba(244, 248, 244, 0.45);
   --c-line: rgba(255, 255, 255, 0.12);
-  --c-volt: #4da3ff;
-  --c-volt-deep: #1f6fd0;
-  --c-ember: #ff6a2b;
-  --c-sand: #e1a33f;
-  --c-chrome: #c9ceda;
+  --c-volt: #2fd11f;
+  --c-volt-deep: #0e9a09;
+  --c-on-volt: #04140a;
+  --c-ember: #fb8401;
+  --c-sand: #ffe600;
+  --c-chrome: #c9d3cc;
 
-  --c-grad: linear-gradient(100deg, #ffffff 0%, #cfd6e2 45%, #7f8794 100%);
-  --c-grad-rtl: linear-gradient(260deg, #ffffff 0%, #cfd6e2 45%, #7f8794 100%);
+  --c-green: #2fd11f;
+  --c-orange: #fb8401;
+  --c-yellow: #ffe600;
+
+  --c-grad: linear-gradient(100deg, #ffffff 0%, #c6f7bf 40%, #2fd11f 78%, #ffe600 100%);
+  --c-grad-rtl: linear-gradient(260deg, #ffffff 0%, #c6f7bf 40%, #2fd11f 78%, #ffe600 100%);
 }
 
 .volt-glow {
@@ -408,7 +428,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .page-masthead[data-page-header="about"] .page-masthead-art::after { content: ""; position: absolute; inset: 12px; border: 1px solid color-mix(in srgb, var(--page-accent) 35%, transparent); pointer-events: none; }
 
 .page-masthead[data-page-header="contact"] .page-masthead-art { aspect-ratio: 16 / 10; border-radius: 2rem .3rem 2rem .3rem; }
-.page-masthead[data-page-header="contact"] .page-masthead-art-grid { background-image: linear-gradient(90deg, transparent 49.8%, rgba(117,214,195,.2) 50%, transparent 50.2%), linear-gradient(transparent 49.8%, rgba(117,214,195,.2) 50%, transparent 50.2%), linear-gradient(180deg, transparent 50%, rgba(0,0,0,.7)); background-size: 42px 42px, 42px 42px, auto; }
+.page-masthead[data-page-header="contact"] .page-masthead-art-grid { background-image: linear-gradient(90deg, transparent 49.8%, rgba(47,209,31,.2) 50%, transparent 50.2%), linear-gradient(transparent 49.8%, rgba(47,209,31,.2) 50%, transparent 50.2%), linear-gradient(180deg, transparent 50%, rgba(0,0,0,.7)); background-size: 42px 42px, 42px 42px, auto; }
 
 
 .page-masthead[data-page-header="blog"] .page-masthead-art { aspect-ratio: 4 / 3; border-radius: .3rem 2rem .3rem 2rem; }
@@ -421,12 +441,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 
 .about-principles li:last-child { border-bottom: 0; }
-.contact-studio::before { content: ""; position: absolute; inset-inline-end: -12rem; bottom: -20rem; width: 38rem; aspect-ratio: 1; border: 1px solid color-mix(in srgb, #75d6c3 12%, transparent); border-radius: 50%; pointer-events: none; }
+.contact-studio::before { content: ""; position: absolute; inset-inline-end: -12rem; bottom: -20rem; width: 38rem; aspect-ratio: 1; border: 1px solid color-mix(in srgb, #2fd11f 12%, transparent); border-radius: 50%; pointer-events: none; }
 .contact-art img { transition: transform 1s cubic-bezier(.2,.7,.1,1); }
 .contact-art:hover img { transform: scale(1.045); }
-.contact-studio form { position: relative; box-shadow: 0 28px 90px -58px rgba(117,214,195,.28); }
+.contact-studio form { position: relative; box-shadow: 0 28px 90px -58px rgba(47,209,31,.28); }
 
-[data-collection-variant="electric"] { --c-volt: #6fe7df; background: radial-gradient(60% 45% at 50% 30%, rgba(37,173,165,.09), transparent 72%), #071012; }
+[data-collection-variant="electric"] { --c-volt: #2fd11f; background: radial-gradient(60% 45% at 50% 30%, rgba(16,168,8,.09), transparent 72%), #070a08; }
 [data-collection-variant="related"] { background: linear-gradient(180deg, var(--c-ink-2), var(--c-ink)); }
 
 /* ---------- kinetic typography ---------- */
@@ -470,7 +490,7 @@ html.has-loader body { overflow: hidden; }
   width: 46vw;
   height: 150%;
   pointer-events: none;
-  background: conic-gradient(from 178deg at 50% 0%, transparent 0deg, rgba(214, 226, 255, 0.16) 4deg, rgba(214, 226, 255, 0.05) 9deg, transparent 13deg);
+  background: conic-gradient(from 178deg at 50% 0%, transparent 0deg, rgba(214, 255, 208, 0.16) 4deg, rgba(214, 255, 208, 0.05) 9deg, transparent 13deg);
   filter: blur(6px);
   transform-origin: 50% 0%;
   opacity: 0;

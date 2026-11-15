@@ -170,7 +170,7 @@ export default function HeroCarouselScene({
         dustGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
         const dust = new THREE.Points(
           dustGeo,
-          new THREE.PointsMaterial({ size: lite ? 2 : 2.4, sizeAttenuation: false, color: 0xbcd8ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthTest: false }),
+          new THREE.PointsMaterial({ size: lite ? 2 : 2.4, sizeAttenuation: false, color: 0xc6f7bf, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthTest: false }),
         );
         scene.add(dust);
 

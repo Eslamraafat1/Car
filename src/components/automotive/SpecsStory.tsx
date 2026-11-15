@@ -42,11 +42,11 @@ export default function SpecsStory({ vehicle }: { vehicle: Vehicle }) {
   );
 
   return (
-    <section ref={rootRef} className="relative bg-[#070809] text-white" style={{ height: `${n * 70 + 60}svh` }} aria-label={t(C.car.specs)}>
+    <section ref={rootRef} className="relative bg-[#070a08] text-white" style={{ height: `${n * 70 + 60}svh` }} aria-label={t(C.car.specs)}>
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
         <div className="absolute inset-0">
           <Image src={vehicle.image} alt="" fill sizes="100vw" className="ss-bg object-cover opacity-45 will-change-transform" loading="lazy" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070809] via-[#070809]/55 to-[#070809]/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070a08] via-[#070a08]/55 to-[#070a08]/80" />
           <div className="absolute inset-0 opacity-70" style={{ background: `radial-gradient(60% 55% at 70% 40%, ${vehicle.accent}33, transparent 70%)` }} />
         </div>
 

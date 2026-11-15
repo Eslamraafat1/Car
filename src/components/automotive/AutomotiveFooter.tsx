@@ -11,7 +11,7 @@ import DotGrid from "@/components/ui/DotGrid";
 import KineticHeading from "@/components/ui/KineticHeading";
 import MagneticButton from "@/components/ui/MagneticButton";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { EvayMark } from "@/components/automotive/AutomotiveNavbar";
+import EvayLogo from "@/components/ui/EvayLogo";
 
 const FOOT_TITLE = { ar: "لنبدأ رحلتك معًا.", en: "LET'S START YOUR JOURNEY." };
 const FOOT_EYEBROW = { ar: "هل أنت مستعد؟", en: "Ready when you are" };
@@ -53,7 +53,7 @@ export default function AutomotiveFooter() {
               <Link
                 href={ctaHref}
                 aria-label={t(C.finalCta.secondary)}
-                className="shine group relative inline-flex size-28 items-center justify-center overflow-hidden rounded-full bg-[#2f7bff] text-white transition-transform duration-500 hover:scale-110 sm:size-36"
+                className="shine group relative inline-flex size-28 items-center justify-center overflow-hidden rounded-full bg-volt-deep text-white transition-transform duration-500 hover:scale-110 sm:size-36"
               >
                 <span className="flex flex-col items-center gap-1 text-[0.84rem] font-semibold">
                   {t(C.finalCta.secondary)}
@@ -73,8 +73,7 @@ export default function AutomotiveFooter() {
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-2 gap-x-6 gap-y-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-16">
           <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3" aria-label={C.brand.name}>
-              <EvayMark className="size-10" />
-              <span className="keep-tracking font-display text-xl font-bold tracking-[0.22em]">{C.brand.name}</span>
+              <EvayLogo variant="tagline" alt="" className="h-20 sm:h-24" />
             </Link>
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-mist">{t(C.footer.tagline)}</p>
             <div className="mt-6 flex items-center gap-2">

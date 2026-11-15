@@ -21,25 +21,25 @@ interface PageHeaderProps {
 const pageArt = {
   explore: {
     image: "/media/images/car-warehouse.jpg",
-    accent: "#b7a1ff",
+    accent: "var(--c-green)",
     mark: "01 / THE COLLECTION",
     note: { ar: "مجموعة مختارة بعناية", en: "THE CURATED COLLECTION" },
   },
   about: {
     image: "/media/images/lab-tech.jpg",
-    accent: "#d7b078",
+    accent: "var(--c-yellow)",
     mark: "02 / THE STORY",
     note: { ar: "القصة وراء كل اختيار", en: "THE STORY BEHIND THE CHOICE" },
   },
   contact: {
     image: "/media/images/car-amg-harbor.jpg",
-    accent: "#75d6c3",
+    accent: "var(--c-green)",
     mark: "03 / THE STUDIO",
     note: { ar: "نقطة البداية لكل رحلة", en: "WHERE EVERY STORY BEGINS" },
   },
   blog: {
     image: "/media/images/night-city.jpg",
-    accent: "#ff8a5c",
+    accent: "var(--c-orange)",
     mark: "04 / THE JOURNAL",
     note: { ar: "أفكار من عالم السيارات", en: "NOTES FROM THE CAR WORLD" },
   },
