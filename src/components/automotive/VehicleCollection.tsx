@@ -6,6 +6,7 @@ import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode, useEff
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, GitCompare, Heart, Search, X } from "lucide-react";
 import CompareDrawer from "@/components/automotive/CompareDrawer";
+import PriceRange, { priceAt } from "@/components/automotive/PriceRange";
 import { FILTER_EVENT } from "@/components/automotive/ExploreCategories";
 import { C, type BiStr } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -155,6 +156,7 @@ export default function VehicleCollection({
   ];
 
   const [query, setQuery] = useState("");
+  const [range, setRange] = useState<[number, number]>([0, 100]);
   const [compare, setCompare] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>("featured");
@@ -169,12 +171,18 @@ export default function VehicleCollection({
             : vehicles.filter((vehicle) => vehicle.category === filter);
       const q = query.trim().toLowerCase();
       if (q) list = list.filter((v) => `${v.brand} ${v.model}`.toLowerCase().includes(q));
+      if (withFilters && (range[0] > 0 || range[1] < 100)) {
+        const prices = vehicles.map(priceNumber);
+        const lo = priceAt(range[0], Math.min(...prices), Math.max(...prices)) * 0.999;
+        const hi = priceAt(range[1], Math.min(...prices), Math.max(...prices)) * 1.001;
+        list = list.filter((v) => priceNumber(v) >= lo && priceNumber(v) <= hi);
+      }
       if (sort === "priceAsc") list = [...list].sort((a, b) => priceNumber(a) - priceNumber(b));
       else if (sort === "priceDesc") list = [...list].sort((a, b) => priceNumber(b) - priceNumber(a));
       else if (sort === "newest") list = [...list].sort((a, b) => b.year - a.year);
       return list;
     },
-    [vehicles, filter, favorites, query, sort],
+    [vehicles, filter, favorites, query, sort, range, withFilters],
   );
 
   const toggleCompare = (slug: string) =>
@@ -298,6 +306,8 @@ export default function VehicleCollection({
             {visible.length} {t(C.collection.count)}
           </p>
         </div>
+
+        {withFilters && <PriceRange vehicles={vehicles} value={range} onChange={setRange} />}
 
         <p className="mt-4 text-[0.75rem] text-dim">{t(C.collection.note)}</p>
 

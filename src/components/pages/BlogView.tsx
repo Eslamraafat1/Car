@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight, Clock } from "lucide-react";
+import { useRef, useState, type CSSProperties } from "react";
+import { ArrowRight, Clock, Search } from "lucide-react";
 import PageHeader from "@/components/automotive/PageHeader";
 import WordBand from "@/components/ui/WordBand";
 import KineticHeading from "@/components/ui/KineticHeading";
@@ -87,8 +87,17 @@ function FeaturedPost({ post }: { post: BlogPost }) {
 
 export function PostCard({ post }: { post: BlogPost }) {
   const { t } = useLang();
+  const ref = useRef<HTMLElement | null>(null);
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
-    <article className="group relative h-full overflow-hidden rounded-[22px] border border-line bg-ink transition-colors duration-500 hover:border-volt/60">
+    <article ref={ref} onPointerMove={onMove} style={{ "--mx": "50%", "--my": "0%" } as CSSProperties} className="group relative h-full overflow-hidden rounded-[22px] border border-line bg-ink transition-[border-color,transform] duration-500 hover:-translate-y-1.5 hover:border-volt/60">
+      <div className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--c-volt) 14%, transparent), transparent 70%)" }} aria-hidden="true" />
       <Link href={`/blog/${post.slug}`} className="flex h-full flex-col focus-visible:outline-none">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
@@ -131,10 +140,12 @@ export function PostCard({ post }: { post: BlogPost }) {
 export default function BlogView() {
   const { t } = useLang();
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [query, setQuery] = useState("");
 
   const [featured, ...rest] = BLOG_POSTS;
-  const visible =
-    filter === "all" ? rest : BLOG_POSTS.filter((post) => post.category === filter);
+  const q = query.trim().toLowerCase();
+  const matches = (post: BlogPost) => !q || `${post.title.ar} ${post.title.en} ${post.excerpt.ar} ${post.excerpt.en}`.toLowerCase().includes(q);
+  const visible = filter === "all" && !q ? rest : BLOG_POSTS.filter((post) => (filter === "all" || post.category === filter) && matches(post));
 
   return (
     <>
@@ -146,7 +157,7 @@ export default function BlogView() {
 
       <section className="relative bg-ink-2 py-16 lg:py-24" aria-label={t(C.pages.blog.latest)}>
         <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
-          {filter === "all" && featured && <FeaturedPost post={featured} />}
+          {filter === "all" && !q && featured && <FeaturedPost post={featured} />}
 
           <div className="mt-12 flex flex-col gap-4 border-b border-line pb-5 lg:flex-row lg:items-center lg:justify-between">
             <div
@@ -173,9 +184,16 @@ export default function BlogView() {
                 );
               })}
             </div>
-            <p className="numeral shrink-0 text-[0.78rem] tracking-wider text-dim">
-              {filter === "all" ? BLOG_POSTS.length : visible.length} {t(C.pages.blog.count)}
-            </p>
+            <div className="flex w-full items-center gap-4 lg:w-auto">
+              <label className="relative min-w-0 flex-1 lg:w-64 lg:flex-none">
+                <span className="sr-only">{t({ ar: "ابحث في المقالات", en: "Search articles" })}</span>
+                <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-dim" />
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t({ ar: "ابحث في المقالات", en: "Search articles" })} className="h-11 w-full rounded-full border border-line bg-ink ps-10 pe-4 text-fog outline-none transition-colors placeholder:text-dim focus:border-volt" />
+              </label>
+              <p className="numeral shrink-0 text-[0.78rem] tracking-wider text-dim">
+                {filter === "all" && !q ? BLOG_POSTS.length : visible.length} {t(C.pages.blog.count)}
+              </p>
+            </div>
           </div>
 
           <p className="mt-4 text-[0.75rem] text-dim">{t(C.pages.blog.note)}</p>
