@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import PageHeader from "@/components/automotive/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import { CITIES } from "@/lib/cities";
+import TestDriveBooking from "@/components/automotive/TestDriveBooking";
 import OpenNow from "@/components/automotive/OpenNow";
 import FaqSection from "@/components/automotive/FaqSection";
 
@@ -100,6 +101,8 @@ export default function ContactView() {
           })}
         </ul>
       </section>
+
+      <TestDriveBooking />
 
       <section className="contact-studio relative isolate overflow-hidden bg-ink py-16 lg:py-24" aria-label={t(C.pages.contact.eyebrow)}>
         <div className="pointer-events-none absolute -end-32 top-20 size-[32rem] rounded-full border border-[#2fd11f]/10" aria-hidden="true" />

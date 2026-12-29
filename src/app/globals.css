@@ -671,3 +671,9 @@ html.has-buybar .reading-ring { opacity: 0 !important; }
 @keyframes match-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--w, 1)); } }
 .match-bar { transform: scaleX(0); animation: match-fill 1.2s cubic-bezier(0.2, 0.8, 0.1, 1) forwards; }
 @media (prefers-reduced-motion: reduce) { .match-bar { animation: none; transform: scaleX(var(--w, 1)); } }
+
+/* ---------- test-drive pass ---------- */
+@keyframes ticket-drop { from { opacity: 0; transform: translateY(-28px) rotate(-1.6deg) scale(0.97); } to { opacity: 1; transform: none; } }
+.ticket-drop { animation: ticket-drop 0.8s cubic-bezier(0.2, 0.8, 0.1, 1) both; }
+.ticket-perf::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-inline-start: 2px dashed rgba(11, 16, 13, 0.35); }
+@media (prefers-reduced-motion: reduce) { .ticket-drop { animation: none; } }
