@@ -5,6 +5,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import dynamic from "next/dynamic";
 import PageHeader from "@/components/automotive/PageHeader";
 import Reveal from "@/components/ui/Reveal";
+import { CITIES } from "@/lib/cities";
 import OpenNow from "@/components/automotive/OpenNow";
 import FaqSection from "@/components/automotive/FaqSection";
 
@@ -28,6 +29,7 @@ type Status = "idle" | "required" | "email" | "sent";
 export default function ContactView() {
   const { t } = useLang();
   const [status, setStatus] = useState<Status>("idle");
+  const [city, setCity] = useState(0);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
   const update = (key: keyof typeof form) => (event: { target: { value: string } }) => {
@@ -216,31 +218,35 @@ export default function ContactView() {
 
           <aside className="flex flex-col gap-5 lg:col-span-5">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] hairline bg-ink-2 sm:aspect-[16/10]">
-              <Globe />
+              <Globe focus={city} />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-ink-2 to-transparent p-5">
                 <span className="eyebrow text-mist">{t(C.pages.contact.studio)}</span>
                 <span className="text-[0.8rem] text-fog">{t(C.contactInfo.address)}</span>
               </div>
             </div>
 
-            <dl className="relative rounded-[24px] border border-[#2fd11f]/15 bg-ink-2 p-6">
-              <div className="border-b border-line pb-4">
-                <dt className="text-[0.72rem] tracking-wider text-dim">
-                  {t(C.pages.contact.studio)}
-                </dt>
-                <dd className="mt-1 font-display text-[0.95rem] text-fog">
-                  {t(C.pages.contact.studioValue)}
-                </dd>
+            <div className="rounded-[24px] hairline bg-ink-2 p-5 sm:p-6">
+              <p className="eyebrow text-mist">{t({ ar: "أين نعمل", en: "Where we work" })}</p>
+              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t({ ar: "المدن", en: "Cities" })}>
+                {CITIES.map((c, i) => (
+                  <button
+                    key={c.key}
+                    type="button"
+                    aria-pressed={city === i}
+                    onClick={() => setCity(i)}
+                    className={`h-10 rounded-full border px-4 text-[0.82rem] font-medium transition-all duration-300 ${city === i ? "border-transparent bg-volt text-on-volt" : "border-line text-mist hover:border-volt hover:text-fog"}`}
+                  >
+                    {t(c.name)}
+                  </button>
+                ))}
               </div>
-              <div className="pt-4">
-                <dt className="text-[0.72rem] tracking-wider text-dim">
-                  {t(C.pages.contact.hours)}
-                </dt>
-                <dd className="mt-1 font-display text-[0.95rem] text-fog">
-                  {t(C.pages.contact.hoursValue)}
-                </dd>
+              <div className="mt-5 border-t border-line pt-4" aria-live="polite">
+                <p className="font-display text-lg font-semibold text-fog">{t(CITIES[city].name)}</p>
+                <p className="mt-1 text-[0.88rem] text-mist">{t(CITIES[city].role)}</p>
+                <p className="mt-3 text-[0.78rem] text-dim">{t(C.pages.contact.hours)}</p>
+                <p className="mt-0.5 text-[0.9rem] text-fog">{t(CITIES[city].hours)}</p>
               </div>
-            </dl>
+            </div>
           </aside>
         </div>
       </section>

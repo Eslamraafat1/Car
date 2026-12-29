@@ -2,23 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import { mountThreeWhenNear } from "@/lib/three-mount";
+import { CITIES as CITY_LIST } from "@/lib/cities";
 
-/** [lat, lon] of cities Evay serves. The first two are the studios. */
-const CITIES: [number, number][] = [
-  [24.71, 46.67], // Riyadh
-  [25.2, 55.27], // Dubai
-  [21.54, 39.17], // Jeddah
-  [25.29, 51.53], // Doha
-  [30.04, 31.24], // Cairo
-  [29.38, 47.99], // Kuwait
-];
+const CITIES: [number, number][] = CITY_LIST.map((c) => [c.lat, c.lon]);
+
 
 /**
  * A rotating dotted globe with glowing city markers and arcs between them.
  * Drag to spin it. Uses the theme's accent colour and follows theme changes.
  */
-export default function Globe() {
+export default function Globe({ focus = -1 }: { focus?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const focusRef = useRef(focus);
+  useEffect(() => {
+    focusRef.current = focus;
+  }, [focus]);
 
   useEffect(() => {
     const el = ref.current;
@@ -148,12 +146,26 @@ export default function Globe() {
 
         return {
           update(time, dt) {
-            if (!dragging && !still) {
+            const f = focusRef.current;
+            if (f >= 0 && f < CITIES.length && !dragging) {
+              // ease the globe so the chosen city faces the camera
+              const v = toVec(CITIES[f][0], CITIES[f][1], 1);
+              const ty = Math.atan2(-v.x, v.z);
+              const tx = Math.atan2(v.y, Math.sqrt(v.x * v.x + v.z * v.z)) * 0.9;
+              const k = Math.min(1, dt * 3.2);
+              const dy = ((ty - globe.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+              globe.rotation.y += dy * k;
+              globe.rotation.x += (tx - globe.rotation.x) * k;
+              vel = 0;
+            } else if (!dragging && !still) {
               vel += (0.18 - vel) * Math.min(1, dt * 1.5);
               globe.rotation.y += vel * dt;
+              globe.rotation.x += (0.35 - globe.rotation.x) * Math.min(1, dt * 1.2);
             }
             markers.forEach((m, i) => {
-              const s = 1 + ((time * 0.9 + i * 0.3) % 1) * 2.2;
+              const on = i === f ? 1.9 : 1;
+              m.mesh.scale.setScalar(m.mesh.scale.x + (on - m.mesh.scale.x) * Math.min(1, dt * 6));
+              const s = 1 + ((time * 0.9 + i * 0.3) % 1) * (i === f ? 3.6 : 2.2);
               m.ring.scale.setScalar(s);
               (m.ring.material as import("three").MeshBasicMaterial).opacity = 0.8 * (1 - ((time * 0.9 + i * 0.3) % 1));
             });

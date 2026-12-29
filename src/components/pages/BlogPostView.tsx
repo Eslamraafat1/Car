@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { PostCard } from "@/components/pages/BlogView";
+import { NextPost, ReadingRing, ShareRow, TableOfContents } from "@/components/pages/BlogReadingKit";
 import { C } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import {
   BLOG_CATEGORY_LABELS,
+  BLOG_POSTS,
   formatPostDate,
   type BlogPost,
 } from "@/lib/blog";
@@ -19,6 +21,8 @@ interface BlogPostViewProps {
 
 export default function BlogPostView({ post, related }: BlogPostViewProps) {
   const { t, lang } = useLang();
+  const headings = post.sections.flatMap((section, i) => (section.heading ? [{ id: `sec-${i}`, title: section.heading }] : []));
+  const nextPost = BLOG_POSTS[(BLOG_POSTS.findIndex((p) => p.slug === post.slug) + 1) % BLOG_POSTS.length];
 
   return (
     <>
@@ -67,8 +71,11 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
         </div>
       </section>
 
-      <article className="bg-ink-2 py-14 lg:py-20">
-        <div className="mx-auto w-full max-w-[760px] px-4 sm:px-6">
+      <article id="post-article" className="bg-ink-2 py-14 lg:py-20">
+        <ReadingRing articleId="post-article" minutes={post.readMinutes} />
+        <div className="mx-auto grid w-full max-w-[1100px] gap-10 px-4 sm:px-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-14">
+          <TableOfContents headings={headings} />
+          <div className="mx-auto w-full max-w-[760px] lg:mx-0">
           <p className="numeral flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line pb-6 text-[0.78rem] tracking-wider text-dim">
             <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time>
             <span aria-hidden="true">·</span>
@@ -78,13 +85,14 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
             </span>
           </p>
 
-          <p className="mt-8 text-[1.1rem] leading-[1.9] text-fog">{t(post.excerpt)}</p>
+          <p className={`mt-8 text-[1.15rem] leading-[1.9] text-fog ${lang === "en" ? "first-letter:float-start first-letter:me-3 first-letter:font-display first-letter:text-[4.2rem] first-letter:font-bold first-letter:leading-[0.8] first-letter:text-volt" : ""}`}>{t(post.excerpt)}</p>
 
           <div className="mt-8 space-y-10">
             {post.sections.map((section, index) => (
-              <section key={index}>
+              <section key={index} id={section.heading ? `sec-${index}` : undefined} className="scroll-mt-28">
                 {section.heading && (
-                  <h2 className="font-display text-xl font-semibold tracking-tight text-fog sm:text-2xl">
+                  <h2 className="flex items-baseline gap-3 font-display text-xl font-semibold tracking-tight text-fog sm:text-2xl">
+                    <span className="numeral text-[0.8rem] font-medium text-volt">{String(headings.findIndex((h) => h.id === `sec-${index}`) + 1).padStart(2, "0")}</span>
                     {t(section.heading)}
                   </h2>
                 )}
@@ -99,7 +107,9 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
             ))}
           </div>
 
-          <div className="mt-14 rounded-[22px] border border-line bg-ink p-6 sm:p-8">
+          <div className="mt-12 border-t border-line pt-6"><ShareRow title={t(post.title)} /></div>
+
+          <div className="mt-10 rounded-[22px] border border-line bg-ink p-6 sm:p-8">
             <h2 className="font-display text-xl font-semibold tracking-tight text-fog">
               {t(C.pages.blog.ctaTitle)}
             </h2>
@@ -111,6 +121,7 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
               {t(C.pages.blog.ctaButton)}
               <ArrowRight className="size-4 rtl:rotate-180" strokeWidth={2.4} />
             </Link>
+          </div>
           </div>
         </div>
       </article>
@@ -134,6 +145,7 @@ export default function BlogPostView({ post, related }: BlogPostViewProps) {
           </div>
         </section>
       )}
+      <NextPost post={nextPost} />
     </>
   );
 }

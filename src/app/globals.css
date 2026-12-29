@@ -651,3 +651,8 @@ html.has-buybar .back-top { bottom: calc(5.4rem + env(safe-area-inset-bottom)); 
 .ds-photo { filter: brightness(calc(1 - var(--night, 0) * 0.26)) saturate(calc(1 - var(--night, 0) * 0.12)); }
 
 @media (max-width: 1023px) { html.has-buybar .back-top { opacity: 0; pointer-events: none; } }
+
+/* blog reading ring: appears only while the article is on screen */
+.reading-ring { opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.35s; }
+.reading-ring[data-on="true"] { opacity: 1; transform: none; }
+html.has-buybar .reading-ring { opacity: 0 !important; }

@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode, useEffect } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowRight, Heart, Search } from "lucide-react";
+import { ArrowRight, Check, GitCompare, Heart, Search, X } from "lucide-react";
+import CompareDrawer from "@/components/automotive/CompareDrawer";
 import { FILTER_EVENT } from "@/components/automotive/ExploreCategories";
 import { C, type BiStr } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -154,6 +155,8 @@ export default function VehicleCollection({
   ];
 
   const [query, setQuery] = useState("");
+  const [compare, setCompare] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>("featured");
 
   const visible = useMemo(
@@ -173,6 +176,16 @@ export default function VehicleCollection({
     },
     [vehicles, filter, favorites, query, sort],
   );
+
+  const toggleCompare = (slug: string) =>
+    setCompare((prev) => (prev.includes(slug) ? prev.filter((x) => x !== slug) : prev.length >= 3 ? prev : [...prev, slug]));
+  const compared = compare.map((slug) => vehicles.find((v) => v.slug === slug)).filter((v): v is Vehicle => Boolean(v));
+
+  const barOn = withFilters && compared.length > 0 && !compareOpen;
+  useEffect(() => {
+    document.documentElement.classList.toggle("has-buybar", barOn);
+    return () => document.documentElement.classList.remove("has-buybar");
+  }, [barOn]);
 
   const toggleFavorite = (slug: string) => {
     const next = new Set(favoritesSnapshot);
@@ -382,6 +395,18 @@ export default function VehicleCollection({
                         strokeWidth={1.8}
                       />
                     </button>
+                    {withFilters && (
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(vehicle.slug)}
+                        aria-pressed={compare.includes(vehicle.slug)}
+                        aria-label={`${lang === "ar" ? "قارن" : "Compare"} ${vehicle.model}`}
+                        className={`absolute end-4 top-[4.4rem] z-20 inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[0.7rem] font-semibold shadow-lg transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${compare.includes(vehicle.slug) ? "border-transparent bg-volt text-on-volt" : "border-white/20 bg-black/55 text-white hover:bg-black/80"}`}
+                      >
+                        {compare.includes(vehicle.slug) ? <Check className="size-3.5" strokeWidth={2.6} /> : <GitCompare className="size-3.5" strokeWidth={2} />}
+                        {lang === "ar" ? "قارن" : "Compare"}
+                      </button>
+                    )}
                   </article>
                 </TiltShell>
               </motion.li>
@@ -399,6 +424,44 @@ export default function VehicleCollection({
           </p>
         )}
       </div>
+
+      {barOn && (
+        <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[75] mx-auto flex max-w-xl items-center gap-3 rounded-full border border-line bg-ink-2/95 py-2 ps-3 pe-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)]">
+          <ul className="flex -space-x-2 rtl:space-x-reverse">
+            {compared.map((v) => (
+              <li key={v.slug} className="relative size-10 overflow-hidden rounded-full border-2 border-ink-2">
+                <Image src={v.image} alt={v.model} fill sizes="40px" className="object-cover" />
+              </li>
+            ))}
+          </ul>
+          <p className="min-w-0 flex-1 truncate text-[0.82rem] text-mist">
+            {compared.length < 2 ? (lang === "ar" ? "اختر سيارة أخرى للمقارنة" : "Pick one more to compare") : `${compared.length} ${lang === "ar" ? "سيارات جاهزة للمقارنة" : "cars ready to compare"}`}
+          </p>
+          <button type="button" onClick={() => setCompare([])} aria-label={lang === "ar" ? "مسح" : "Clear"} className="inline-flex size-9 items-center justify-center rounded-full text-mist transition-colors hover:text-fog">
+            <X className="size-4" />
+          </button>
+          <button
+            type="button"
+            disabled={compared.length < 2}
+            onClick={() => setCompareOpen(true)}
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-volt px-5 text-[0.84rem] font-semibold text-on-volt transition-transform duration-300 hover:scale-[1.03] disabled:opacity-40"
+          >
+            <GitCompare className="size-4" />
+            {lang === "ar" ? "قارن" : "Compare"}
+          </button>
+        </div>
+      )}
+      {compareOpen && compared.length >= 2 && (
+        <CompareDrawer
+          cars={compared}
+          onClose={() => setCompareOpen(false)}
+          onRemove={(slug) => {
+            const next = compare.filter((x) => x !== slug);
+            setCompare(next);
+            if (next.length < 2) setCompareOpen(false);
+          }}
+        />
+      )}
     </section>
     </MotionConfig>
   );
