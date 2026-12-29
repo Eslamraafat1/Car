@@ -656,3 +656,18 @@ html.has-buybar .back-top { bottom: calc(5.4rem + env(safe-area-inset-bottom)); 
 .reading-ring { opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.35s; }
 .reading-ring[data-on="true"] { opacity: 1; transform: none; }
 html.has-buybar .reading-ring { opacity: 0 !important; }
+
+/* ---------- route transition: three panels sweep up off the screen ---------- */
+.route-panel { position: absolute; inset: 0; transform: translateY(0); animation: route-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.route-panel--a { background: #0e1310; animation-delay: 0s; }
+.route-panel--b { background: var(--c-volt-deep, #086a05); animation-delay: 0.06s; }
+.route-panel--c { background: var(--c-volt, #0b8a07); animation-delay: 0.12s; display: grid; place-items: center; }
+.route-mark { animation: route-mark 0.5s ease-out both; }
+@keyframes route-out { 0% { transform: translateY(0); } 100% { transform: translateY(-101%); visibility: hidden; } }
+@keyframes route-mark { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .route-wipe { display: none; } }
+
+/* ---------- match bar fill ---------- */
+@keyframes match-fill { from { transform: scaleX(0); } to { transform: scaleX(var(--w, 1)); } }
+.match-bar { transform: scaleX(0); animation: match-fill 1.2s cubic-bezier(0.2, 0.8, 0.1, 1) forwards; }
+@media (prefers-reduced-motion: reduce) { .match-bar { animation: none; transform: scaleX(var(--w, 1)); } }

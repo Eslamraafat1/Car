@@ -12,6 +12,7 @@ import BackToTop from "@/components/ui/BackToTop";
 import LazyCommandPalette from "@/components/ui/LazyCommandPalette";
 import CursorAura from "@/components/ui/CursorAura";
 import Loader from "@/components/ui/Loader";
+import RouteTransition from "@/components/ui/RouteTransition";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ThemeProvider>
             <LanguageProvider>
               <SmoothScrollProvider />
+              <RouteTransition />
               <ScrollProgress />
               <a
                 href="#main-content"
